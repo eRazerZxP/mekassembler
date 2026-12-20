@@ -1,0 +1,27 @@
+{
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:circuits/advanced"
+    },
+    "T": {
+      "item": "mekanism:advanced_fluid_tank"
+    },
+    "G": {
+      "item": "mekanism:advanced_chemical_tank"
+    },
+    "A": {
+      "item": "mekassembler:basic_assembler"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "GAG",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekassembler:advanced_assembler"
+  }
+}

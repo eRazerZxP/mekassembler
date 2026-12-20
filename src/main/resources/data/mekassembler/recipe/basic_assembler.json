@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:circuits/basic"
+    },
+    "T": {
+      "item": "mekanism:basic_fluid_tank"
+    },
+    "G": {
+      "item": "mekanism:basic_chemical_tank"
+    },
+    "A": {
+      "item": "mekanism:formulaic_assemblicator"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "GAG",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekassembler:basic_assembler"
+  }
+}

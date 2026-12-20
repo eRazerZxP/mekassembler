@@ -1,0 +1,27 @@
+{
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:circuits/elite"
+    },
+    "T": {
+      "item": "mekanism:elite_fluid_tank"
+    },
+    "G": {
+      "item": "mekanism:elite_chemical_tank"
+    },
+    "A": {
+      "item": "mekassembler:advanced_assembler"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "GAG",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekassembler:elite_assembler"
+  }
+}
