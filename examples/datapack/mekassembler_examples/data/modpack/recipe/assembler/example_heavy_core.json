@@ -1,0 +1,40 @@
+{
+  "type": "mekassembler:assembling",
+  "item_inputs": [
+    {
+      "tag": "c:ingots/iron",
+      "count": 128
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 64
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 4000
+    }
+  ],
+  "chemical_inputs": [
+    {
+      "chemical": "mekanism:hydrogen",
+      "amount": 2000
+    },
+    {
+      "chemical": "mekanism:oxygen",
+      "amount": 1000
+    }
+  ],
+  "chemical_output": {
+    "chemical": "mekanism:steam",
+    "amount": 500
+  },
+  "duration": 400,
+  "energy_per_tick": 5000,
+  "item_output": {
+    "id": "minecraft:heavy_core",
+    "count": 1
+  },
+  "tier": 2
+}

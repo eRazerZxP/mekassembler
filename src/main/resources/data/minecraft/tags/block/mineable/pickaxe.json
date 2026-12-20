@@ -1,0 +1,7 @@
+{
+  "values": [
+    "mekassembler:basic_assembler",
+    "mekassembler:advanced_assembler",
+    "mekassembler:elite_assembler"
+  ]
+}

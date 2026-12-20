@@ -1,0 +1,40 @@
+{
+  "type": "mekassembler:assembling",
+  "item_inputs": [
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "tag": "c:storage_blocks/diamond",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/netherite",
+      "count": 4
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "count": 16
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:lava",
+      "amount": 8000
+    }
+  ],
+  "chemical_inputs": [
+    {
+      "chemical": "mekanism:antimatter",
+      "amount": 100
+    }
+  ],
+  "duration": 1200,
+  "energy_per_tick": 125000,
+  "item_output": {
+    "id": "minecraft:dragon_egg",
+    "count": 1
+  },
+  "tier": 3
+}

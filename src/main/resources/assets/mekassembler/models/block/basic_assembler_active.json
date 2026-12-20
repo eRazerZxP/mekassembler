@@ -1,0 +1,60 @@
+{
+  "loader": "neoforge:composite",
+  "parent": "block/block",
+  "textures": {
+    "particle": "mekassembler:block/assembler/right"
+  },
+  "children": {
+    "base": {
+      "parent": "mekassembler:block/assembler_base_active"
+    },
+    "tier_led": {
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "led": "mekanism:block/factory/led"
+      },
+      "elements": [
+        {
+          "name": "tier_led",
+          "from": [
+            5,
+            15,
+            -0.01
+          ],
+          "to": [
+            11,
+            16.01,
+            1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0,
+                0,
+                6,
+                1
+              ],
+              "texture": "#led",
+              "cullface": "north"
+            },
+            "up": {
+              "uv": [
+                0,
+                0,
+                6,
+                1
+              ],
+              "rotation": 180,
+              "texture": "#led",
+              "cullface": "up"
+            }
+          },
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        }
+      ]
+    }
+  }
+}

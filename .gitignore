@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Dev runs (worlds, logs, configs created by runClient/runServer)
+run/
+runs/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Keep the Gradle wrapper jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local helper scripts (not part of the mod)
+tools/

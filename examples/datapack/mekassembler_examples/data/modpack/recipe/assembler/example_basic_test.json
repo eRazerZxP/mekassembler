@@ -1,0 +1,13 @@
+{
+  "type": "mekassembler:assembling",
+  "item_inputs": [
+    { "tag": "c:cobblestones", "count": 4 }
+  ],
+  "fluid_inputs": [
+    { "fluid": "minecraft:water", "amount": 1000 }
+  ],
+  "item_output": { "id": "minecraft:stone", "count": 4 },
+  "duration": 40,
+  "energy_per_tick": 50,
+  "tier": 1
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "mekanism:block/machine",
+  "textures": {
+    "sides": "mekassembler:block/assembler/right",
+    "front": "mekassembler:block/assembler/front_active",
+    "west": "mekassembler:block/assembler/right",
+    "east": "mekassembler:block/assembler/left",
+    "south": "mekassembler:block/assembler/back",
+    "up": "mekassembler:block/assembler/top",
+    "down": "mekassembler:block/assembler/bottom",
+    "particle": "mekassembler:block/assembler/right"
+  }
+}
