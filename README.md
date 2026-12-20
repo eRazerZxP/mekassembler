@@ -337,14 +337,15 @@ Recipes with **identical ingredients** (also tag vs. item) can't be told apart. 
 
 ## Avaritia import
 
-If **Re:Avaritia** is installed, every recipe of its crafting tables (3×3 up to the 9×9 Extreme Crafting Table) is converted into an Assembler recipe when recipes load:
+If **Re:Avaritia** is installed, the recipes of its crafting tables (3×3 up to the 9×9 Extreme Crafting Table) are converted into Assembler recipes when recipes load. Everything is controlled by one switch per table (`importSculkTable`, `importNetherTable`, `importEndTable`, `importExtremeTable`):
+- `true`: the table's recipes move into the Assembler, the table can no longer be opened and its JEI page is hidden.
+- `false`: nothing is imported from that table and it keeps working normally.
 - **Shape:** the pattern is dropped and identical ingredients are counted together.
 - **Tier:** 3×3 and 5×5 → Basic, 7×7 → Advanced, 9×9 → Elite (`tierMapping`).
 - **Time and energy:** set per tier in the config (`duration`, `energyPerTick`).
 - **Kept ingredients:** recipes where Avaritia keeps an ingredient (for example the upgrade smithing template) get that ingredient as the catalyst.
 - **Recipe IDs:** `mekassembler:avaritia/<namespace>/<path>`.
 - **Not imported:** the Extreme Smithing Table and the Neutronium Compressor.
-- **Tables switched off:** `disableAvaritiaTables` (on by default) stops Avaritia's crafting tables from opening and hides their JEI pages.
 
 The log shows `Avaritia import: N recipes imported, M skipped`. Recipes with more than 36 different ingredients, or with the same ingredients as another recipe, are skipped with a warning.
 
@@ -402,15 +403,13 @@ File: `config/mekassembler-common.toml`
 
 | Key | Default | Meaning |
 |---|---|---|
-| `enabled` | true | Turn the import on or off |
-| `includeTypes` | `["avaritia:crafting_table_recipe"]` | Recipe types/serializers to import (`*` = wildcard) |
-| `excludeTypes` | `["avaritia:extreme_smithing*", "avaritia:compressor*"]` | Never import these |
 | `skipIfOutputExists` | true | Skip if an own Assembler recipe already makes the same item |
+| `importSculkTable` | true | Sculk Crafting Table (3×3): `true` = import its recipes and disable the table, `false` = leave it alone |
+| `importNetherTable` | true | Nether Crafting Table (5×5), same as above |
+| `importEndTable` | true | End Crafting Table (7×7), same as above |
+| `importExtremeTable` | true | Extreme Crafting Table (9×9), same as above |
 | `tierMapping` | `[1, 1, 2, 3]` | Avaritia tier 3×3 / 5×5 / 7×7 / 9×9 → Assembler tier |
 | `advancedFromSlots` / `eliteFromSlots` | 26 / 50 | Fallback for recipes without an Avaritia tier: estimate from the grid size |
-| `disableAvaritiaTables` | true | Avaritia's crafting tables can't be opened, and their JEI pages are hidden |
-| `tableBlocks` | Sculk/Nether/End/Extreme crafting tables | Blocks that get disabled |
-| `hiddenJeiCategories` | `["avaritia:*_craft"]` | JEI categories that get hidden |
 | `duration` | `[200, 400, 800]` | Ticks per imported recipe for Basic / Advanced / Elite |
 | `energyPerTick` | `[2000, 10000, 40000]` | J/t for Basic / Advanced / Elite (= 800 / 4,000 / 16,000 FE/t) |
 

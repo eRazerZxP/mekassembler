@@ -2,7 +2,6 @@ package dev.mekassembler.compat.jei;
 
 import dev.mekassembler.MekAssembler;
 import dev.mekassembler.client.GuiAssembler;
-import dev.mekassembler.AssemblerConfig;
 import dev.mekassembler.compat.avaritia.AvaritiaTables;
 import dev.mekassembler.recipe.AssemblerRecipe;
 import mezz.jei.api.runtime.IJeiRuntime;
@@ -61,16 +60,13 @@ public class AssemblerJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(AssemblerBlocks.ELITE_ASSEMBLER.asItem()), TYPE);
     }
 
-    /** Config "disableAvaritiaTables": hide Avaritia's table recipe pages (the recipes are shown for the Assembler). */
+    /** Hide the JEI pages of Avaritia tables whose recipes are imported (the recipes are shown for the Assembler). */
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
-        if (!AvaritiaTables.isEnabled()) {
-            return;
-        }
         var recipeManager = runtime.getRecipeManager();
         recipeManager.createRecipeCategoryLookup().get()
                 .map(category -> category.getRecipeType())
-                .filter(type -> AvaritiaTables.matchesAny(type.getUid(), AssemblerConfig.AVARITIA.hiddenJeiCategories.get()))
+                .filter(type -> AvaritiaTables.isReplaced(AvaritiaTables.categoryTier(type.getUid())))
                 .toList()
                 .forEach(recipeManager::hideRecipeCategory);
     }

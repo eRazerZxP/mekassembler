@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.core.RegistryAccess;
@@ -44,12 +43,7 @@ public final class AvaritiaImport {
     public static List<RecipeHolder<AssemblerRecipe>> convert(RecipeManager manager, RegistryAccess registries,
                                                               Collection<RecipeHolder<AssemblerRecipe>> existing) {
         AssemblerConfig.Avaritia cfg = AssemblerConfig.AVARITIA;
-        if (!AssemblerConfig.SPEC.isLoaded() || !cfg.enabled.get()) {
-            return List.of();
-        }
-        List<Pattern> include = cfg.includeTypes.get().stream().filter(t -> !t.isBlank()).map(AvaritiaImport::glob).toList();
-        List<Pattern> exclude = cfg.excludeTypes.get().stream().filter(t -> !t.isBlank()).map(AvaritiaImport::glob).toList();
-        if (include.isEmpty()) {
+        if (!AssemblerConfig.SPEC.isLoaded()) {
             return List.of();
         }
 
@@ -73,7 +67,7 @@ public final class AvaritiaImport {
         int skipped = 0;
         for (RecipeHolder<?> holder : manager.getRecipes()) {
             Recipe<?> recipe = holder.value();
-            if (!matches(recipe, include) || matches(recipe, exclude)) {
+            if (!isTableRecipe(recipe)) {
                 continue;
             }
             try {
@@ -103,16 +97,11 @@ public final class AvaritiaImport {
         return result;
     }
 
-    private static boolean matches(Recipe<?> recipe, List<Pattern> patterns) {
-        ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
-        ResourceLocation serializer = BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer());
-        for (Pattern p : patterns) {
-            if ((type != null && p.matcher(type.toString()).matches())
-                    || (serializer != null && p.matcher(serializer.toString()).matches())) {
-                return true;
-            }
-        }
-        return false;
+    /** Re:Avaritia: every recipe of the sculk/nether/end/extreme crafting tables uses this recipe type. */
+    private static final ResourceLocation TABLE_RECIPE_TYPE = ResourceLocation.fromNamespaceAndPath("avaritia", "crafting_table_recipe");
+
+    private static boolean isTableRecipe(Recipe<?> recipe) {
+        return TABLE_RECIPE_TYPE.equals(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()));
     }
 
     private static AssemblerRecipe convert(Recipe<?> recipe, RegistryAccess registries, AssemblerConfig.Avaritia cfg) {
@@ -121,6 +110,13 @@ public final class AvaritiaImport {
             return null;
         }
         List<Ingredient> ingredients = recipe.getIngredients();
+
+        // which Avaritia table the recipe belongs to (1 = sculk 3x3 ... 4 = extreme 9x9); skip disabled tables
+        int avaritiaTier = avaritiaTier(recipe);
+        int tableTier = avaritiaTier > 0 ? avaritiaTier : tableTierFromSize(ingredients.size());
+        if (!cfg.importsTable(tableTier)) {
+            return null;
+        }
 
         // "no consume catalyst" recipes: the ingredient matching the result is kept -> catalyst slot
         Ingredient catalyst = Ingredient.EMPTY;
@@ -163,7 +159,6 @@ public final class AvaritiaImport {
 
         // tier: map Avaritia's table tier (getTier()) via the config, otherwise estimate from the grid size
         int tier;
-        int avaritiaTier = avaritiaTier(recipe);
         if (avaritiaTier > 0) {
             tier = cfg.mapTier(avaritiaTier);
         } else {
@@ -173,6 +168,11 @@ public final class AvaritiaImport {
 
         return new AssemblerRecipe(inputs, List.of(), List.of(), output.copy(), FluidStack.EMPTY, ChemicalStack.EMPTY,
                 cfg.durationFor(tier), cfg.energyFor(tier), tier, catalyst);
+    }
+
+    /** Fallback for recipes without getTier(): grid size -> table (3x3, 5x5, 7x7, 9x9). */
+    private static int tableTierFromSize(int slots) {
+        return slots <= 9 ? 1 : slots <= 25 ? 2 : slots <= 49 ? 3 : 4;
     }
 
     private static final Map<Class<?>, Method> TIER_METHODS = new ConcurrentHashMap<>();
@@ -243,14 +243,5 @@ public final class AvaritiaImport {
             sb.append(BuiltInRegistries.ITEM.getKey(s.getItem())).append(',');
         }
         return sb.toString();
-    }
-
-    /** "avaritia:*extreme*" -> Regex */
-    public static Pattern glob(String glob) {
-        StringBuilder re = new StringBuilder();
-        for (char c : glob.trim().toCharArray()) {
-            re.append(c == '*' ? ".*" : Pattern.quote(String.valueOf(c)));
-        }
-        return Pattern.compile(re.toString());
     }
 }

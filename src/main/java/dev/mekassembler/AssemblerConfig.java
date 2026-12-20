@@ -41,49 +41,53 @@ public final class AssemblerConfig {
 
     /** Automatic import of Avaritia extreme crafting recipes. */
     public static final class Avaritia {
-        public final ModConfigSpec.BooleanValue enabled;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> includeTypes;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> excludeTypes;
         public final ModConfigSpec.BooleanValue skipIfOutputExists;
+        public final ModConfigSpec.BooleanValue importSculkTable;
+        public final ModConfigSpec.BooleanValue importNetherTable;
+        public final ModConfigSpec.BooleanValue importEndTable;
+        public final ModConfigSpec.BooleanValue importExtremeTable;
         public final ModConfigSpec.ConfigValue<List<? extends Number>> tierMapping;
         public final ModConfigSpec.IntValue tier2FromSlots;
         public final ModConfigSpec.IntValue tier3FromSlots;
-        public final ModConfigSpec.BooleanValue disableTables;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> tableBlocks;
-        public final ModConfigSpec.ConfigValue<List<? extends String>> hiddenJeiCategories;
         public final ModConfigSpec.ConfigValue<List<? extends Number>> duration;
         public final ModConfigSpec.ConfigValue<List<? extends Number>> energyPerTick;
 
         private Avaritia(ModConfigSpec.Builder b) {
-            b.comment("Imports Avaritia recipes (Extreme Crafting Table) as Assembler recipes automatically.",
-                    "Recipes are converted on load: the shape is ignored, identical ingredients are counted together.").push("avaritiaImport");
-            enabled = b.comment("Enable the import").define("enabled", true);
-            includeTypes = b.comment("Which recipes are imported: recipe type or serializer ID, * as wildcard",
-                            "Re:Avaritia: all crafting table recipes use the type avaritia:crafting_table_recipe")
-                    .defineListAllowEmpty("includeTypes", List.of("avaritia:crafting_table_recipe"), () -> "avaritia:crafting_table_recipe", o -> o instanceof String);
-            excludeTypes = b.comment("Never import these types/serializers (e.g. Extreme Smithing Table, Neutronium Compressor)")
-                    .defineListAllowEmpty("excludeTypes", List.of("avaritia:extreme_smithing*", "avaritia:compressor*"), () -> "", o -> o instanceof String);
+            b.comment("Re:Avaritia integration. One switch per Avaritia crafting table:",
+                    "  true  = the table's recipes are imported into the Assembler (shape ignored, identical ingredients counted together),",
+                    "          the table itself can no longer be opened and its JEI page is hidden",
+                    "  false = nothing is imported from this table, it keeps working as normal").push("avaritiaImport");
             skipIfOutputExists = b.comment("Skip an Avaritia recipe if an own Assembler recipe (datapack/KubeJS) for the same item already exists")
                     .define("skipIfOutputExists", true);
+            importSculkTable = b.comment("Sculk Crafting Table (3x3): true = import its recipes and disable the table, false = leave it as it is")
+                    .define("importSculkTable", true);
+            importNetherTable = b.comment("Nether Crafting Table (5x5): true = import its recipes and disable the table, false = leave it as it is")
+                    .define("importNetherTable", true);
+            importEndTable = b.comment("End Crafting Table (7x7): true = import its recipes and disable the table, false = leave it as it is")
+                    .define("importEndTable", true);
+            importExtremeTable = b.comment("Extreme Crafting Table (9x9): true = import its recipes and disable the table, false = leave it as it is")
+                    .define("importExtremeTable", true);
             tierMapping = b.comment("Avaritia table tier [1 = 3x3, 2 = 5x5, 3 = 7x7, 4 = 9x9] -> Assembler tier (1 = Basic, 2 = Advanced, 3 = Elite)")
                     .defineList("tierMapping", List.<Number>of(1, 1, 2, 3), () -> 1, o -> o instanceof Number n && n.intValue() >= 1 && n.intValue() <= 3);
             tier2FromSlots = b.comment("Only if a recipe reports no Avaritia tier: from this many grid slots on it becomes Advanced (5x5 = 25)")
                     .defineInRange("advancedFromSlots", 26, 1, 81);
             tier3FromSlots = b.comment("From this many grid slots on it becomes Elite (7x7 = 49)")
                     .defineInRange("eliteFromSlots", 50, 1, 81);
-            disableTables = b.comment("Disable Avaritia's crafting tables: their GUI can no longer be opened and their JEI pages are hidden.",
-                            "The recipes are then only available in the Assembler.")
-                    .define("disableAvaritiaTables", true);
-            tableBlocks = b.comment("Which blocks are disabled (block IDs, * as wildcard)")
-                    .defineListAllowEmpty("tableBlocks", List.of("avaritia:sculk_crafting_table", "avaritia:nether_crafting_table",
-                            "avaritia:end_crafting_table", "avaritia:extreme_crafting_table"), () -> "", o -> o instanceof String);
-            hiddenJeiCategories = b.comment("Which JEI recipe categories are hidden (category IDs, * as wildcard)")
-                    .defineListAllowEmpty("hiddenJeiCategories", List.of("avaritia:*_craft"), () -> "", o -> o instanceof String);
             duration = b.comment("Duration in ticks for [Basic, Advanced, Elite]")
                     .defineList("duration", List.<Number>of(200, 400, 800), () -> 200, o -> o instanceof Number n && n.intValue() > 0);
             energyPerTick = b.comment("Energy in Joules per tick for [Basic, Advanced, Elite]")
                     .defineList("energyPerTick", List.<Number>of(2_000, 10_000, 40_000), () -> 2_000, o -> o instanceof Number n && n.longValue() >= 0);
             b.pop();
+        }
+
+        /** Whether recipes of the given Avaritia table tier (1 = sculk ... 4 = extreme) are imported. */
+        public boolean importsTable(int avaritiaTier) {
+            return switch (avaritiaTier) {
+                case 1 -> importSculkTable.get();
+                case 2 -> importNetherTable.get();
+                case 3 -> importEndTable.get();
+                default -> importExtremeTable.get();
+            };
         }
 
         /** Avaritia tier (1..4) -> Assembler tier (1..3) */
