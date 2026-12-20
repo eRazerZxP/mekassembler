@@ -1,5 +1,7 @@
 # Mekanism Assembler (NeoForge 1.21.1)
 
+> ⚠️ **Requires Mekanism 10.7.19 or newer.** This is a Mekanism addon; NeoForge refuses to start without Mekanism and shows a missing-dependency screen.
+
 A Mekanism addon with one machine, the **Assembler**. It is a tiered, shapeless mega crafter for modpacks, built to replace Avaritia-style extreme crafting with recipes that are datapack/KubeJS-driven and can be automated.
 
 The Assembler is a **real Mekanism machine** (built on `TileEntityConfigurableMachine`, `MachineBuilder` and `GuiConfigurableTile`). Its GUI, tabs, upgrades, side configuration, auto-eject, redstone control, security, energy units and "keep contents when broken" all come straight from Mekanism.
@@ -35,14 +37,24 @@ The Assembler is a **real Mekanism machine** (built on `TileEntityConfigurableMa
 | Mod | Required? | Notes |
 |---|---|---|
 | NeoForge 21.1.x (MC 1.21.1) | yes | |
-| Mekanism 10.7+ | yes | The machine uses Mekanism's machine framework |
+| Mekanism 10.7.19+ | **yes** | The machine uses Mekanism's machine framework |
 | JEI | optional | Recipe page, "+" transfer button, click area on the progress arrow |
 | Jade | optional | Shows the current recipe, progress and usage |
 | Re:Avaritia | optional | Its extreme crafting recipes are imported automatically |
 | KubeJS | optional | Recipes can be added with `event.custom(...)`, see below |
 
-> **The Assembler blocks have no crafting recipes.** Add them in your modpack. The item IDs are
-> `mekassembler:basic_assembler`, `mekassembler:advanced_assembler` and `mekassembler:elite_assembler`.
+### Machine crafting recipes
+
+Each tier is crafted from the one below it:
+
+```
+C T C     C = control circuit of the tier (c:circuits/basic | advanced | elite)
+G A G     T = fluid tank of the tier   (mekanism:<tier>_fluid_tank)
+C T C     G = chemical tank of the tier (mekanism:<tier>_chemical_tank)
+          A = Basic: Formulaic Assemblicator, Advanced: Basic Assembler, Elite: Advanced Assembler
+```
+
+The upgrade recipes use Mekanism's `mekanism:mek_data` recipe type, so the machine keeps its energy, upgrades and contents when it is upgraded. The recipes are in `data/mekassembler/recipe/` and can be replaced with a datapack or KubeJS (`event.remove({ id: 'mekassembler:advanced_assembler' })`).
 
 ---
 

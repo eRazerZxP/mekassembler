@@ -26,6 +26,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "mekanism"
 type = "required"
+reason = "Mekanism Assembler is a Mekanism addon and needs Mekanism to run."
 versionRange = "${mekanism_version_range}"
 ordering = "AFTER"
 side = "BOTH"

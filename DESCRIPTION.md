@@ -1,63 +1,38 @@
 # Mekanism Assembler
 
-**Take extreme crafting to the next level!**
+> ⚠️ **Requires [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) 10.7.19 or newer** (NeoForge 1.21.1). The game will not start without it.
 
-Mekanism Assembler is an addon for Mekanism that introduces a powerful, tiered mega-crafting machine designed for modpack makers and players who love complex automation.
-
-Forget massive crafting tables and complicated Avaritia-style crafting grids. The Assembler brings extreme crafting into your Mekanism and Applied Energistics 2 infrastructure, allowing you to combine huge amounts of items, fluids, and chemicals into powerful end-game products – fully automated!
+A **Mekanism addon** for modpack makers: the **Assembler**, a tiered, shapeless mega crafter that combines many items, fluids and chemicals into one product. It is meant to replace Avaritia-style extreme crafting with recipes that fit into a Mekanism/AE2 base and can be automated.
 
 ## Features
 
-- **A True Mekanism Machine:** Fully integrated into Mekanism, featuring its familiar GUI, side configuration, auto-eject, redstone control, security, upgrades, and inventory retention when broken.
-- **Three Machine Tiers:** Basic, Advanced, and Elite Assemblers, each with configurable energy storage, tank capacity, and processing speed.
-- **Massive Shapeless Crafting:** Combine up to 36 different item inputs, 2 fluids, and 2 Mekanism chemicals in a single recipe.
-- **Flexible Recipes:** Support for item counts, item tags, fluids, chemicals, and individual energy and processing time requirements.
-- **Catalyst Slot:** Similar to AE2 crafting presses, catalysts are required for recipes but are not consumed.
-- **Smart Recipe Selection:** Insert large quantities of ingredients and let the machine craft as many times as possible. When multiple recipes match, simply select the desired one from the selection bar.
-- **AE2 Integration:** Fully compatible with Applied Energistics 2 Pattern Providers in blocking mode, ensuring that the Assembler always produces exactly the output requested by the pattern.
-- **Re:Avaritia Integration (Optional):** Automatically converts Extreme Crafting Table recipes into Assembler recipes, combining identical ingredients and ignoring the original crafting layout. You can also disable Avaritia's crafting tables if you want the Assembler to handle all extreme crafting.
-- **JEI Integration:** Mekanism-style recipe displays with machine tier, processing time, and FE/t information. Includes a convenient ingredient transfer button and clickable progress arrow for quick recipe lookup.
-- **Jade Integration:** Displays the current recipe, processing progress, and energy consumption directly in the world.
-- **Convenient Tank Filling:** Fill machine tanks by clicking them with buckets or Mekanism fluid/chemical tanks.
-- **Datapack & KubeJS Support:** Create your own recipes using the `mekassembler:assembling` recipe type. Example recipes are included in the source files.
+- **A real Mekanism machine.** It uses Mekanism's GUI, side configuration, auto-eject, redstone control, security and upgrades (speed, energy, muffling), and keeps its contents when broken.
+- **Three tiers** (Basic, Advanced, Elite). Each has its own energy storage, tank size and speed, set in the config. A recipe states which tier it needs.
+- **Shapeless recipes with counts and tags.**
+  - Inputs: up to 36 item stacks of any size, 2 fluids and 2 Mekanism chemicals.
+  - Outputs: 1 item, 1 fluid and 1 chemical.
+  - Each recipe sets its own energy per tick and duration.
+- **Catalyst slot**, like AE2 presses: the item is required but not used up.
+- **Smart recipe choice.** Put in 64 of everything and the machine crafts as often as possible. If several results fit the inputs, pick one in the selection bar.
+- **AE2-friendly.** A Pattern Provider in blocking mode always gets exactly the output its pattern defines.
+- **Re:Avaritia import (optional).**
+  - All Extreme Crafting Table recipes are turned into Assembler recipes automatically: the shape is dropped and identical ingredients are counted together.
+  - Avaritia's crafting tables can be switched off.
+- **JEI:**
+  - a Mekanism-style recipe page showing tier, time and FE/t
+  - a **+** button that moves the ingredients from your inventory into the machine
+  - a click area on the progress arrow that opens the recipe page
+- **Jade:** shows the current recipe, progress and power use.
+- **Fill tanks with the mouse:** click a tank with a bucket or a Mekanism tank.
+- **Recipes from datapacks or KubeJS** (`mekassembler:assembling`). Example files are included in the source.
 
-## Machine Tiers
+## Notes
 
-The Assembler comes in three tiers:
+- **Crafting:** Basic Assembler = Formulaic Assemblicator surrounded by basic circuits, basic fluid tanks and basic chemical tanks. Each higher tier uses the previous Assembler in the center with that tier's circuits and tanks, and keeps its contents and upgrades. All recipes can be changed with datapacks or KubeJS.
+- **Required:** Mekanism 10.7.19+ on NeoForge 1.21.1.
+- **Optional:** JEI, Jade and Re:Avaritia.
 
-- **Basic Assembler**
-- **Advanced Assembler**
-- **Elite Assembler**
-
-Each tier has its own configurable energy capacity, tank size, and processing speed. Recipes can specify the minimum tier required, allowing modpack developers to create meaningful progression.
-
-## Modpack Developer Information
-
-The Assembler is designed with modpack customization in mind.
-
-All recipes can be defined through datapacks or KubeJS using the `mekassembler:assembling` recipe type.
-
-**Important:** The Assembler blocks do not have default crafting recipes. Modpack developers can add their own recipes using KubeJS or datapacks.
-
-Available item IDs:
-
-- `mekassembler:basic_assembler`
-- `mekassembler:advanced_assembler`
-- `mekassembler:elite_assembler`
-
-## Requirements
-
-**Required:**
-- Minecraft 1.21.1
-- NeoForge
-- Mekanism 10.7 or newer
-
-**Optional Integrations:**
-- Just Enough Items (JEI)
-- Jade
-- Re:Avaritia
-
-## Recipe Example
+## Recipe example
 
 ```json
 {
@@ -66,38 +41,18 @@ Available item IDs:
     { "item": "minecraft:nether_star", "count": 4 },
     { "tag": "c:storage_blocks/diamond", "count": 64 }
   ],
-  "fluid_inputs": [
-    { "fluid": "minecraft:lava", "amount": 16000 }
-  ],
-  "chemical_inputs": [
-    { "chemical": "mekanism:antimatter", "amount": 1000 }
-  ],
-  "item_output": {
-    "id": "minecraft:dragon_egg",
-    "count": 1
-  },
-  "catalyst": {
-    "item": "minecraft:dragon_head"
-  },
+  "fluid_inputs": [ { "fluid": "minecraft:lava", "amount": 16000 } ],
+  "chemical_inputs": [ { "chemical": "mekanism:antimatter", "amount": 1000 } ],
+  "item_output": { "id": "minecraft:dragon_egg", "count": 1 },
+  "catalyst": { "item": "minecraft:dragon_head" },
   "tier": 3,
   "duration": 2400,
   "energy_per_tick": 100000
 }
 ```
 
-Energy values are specified in Joules. With Mekanism's default conversion rate, **2.5 J = 1 FE**.
+`energy_per_tick` is given in Joules. With Mekanism's default conversion, 2.5 J = 1 FE.
 
-## License
+## Credits
 
-**MIT License**
-You are free to use, modify, distribute, and copy the source code, including incorporating it into your own mods.
-Block textures are based on textures from [Mekanism](https://github.com/mekanism/Mekanism), licensed under the MIT License.
-
-## Source Code & Issues
-[GitHub – Powah: Engineered](https://github.com/eRazerZxP/powah-engineered)
-
-Found a bug or have a suggestion? Feel free to open an issue on GitHub!
-
----
-
-Made by **eRazerZxP** with AI (Claude by Anthropic)
+The block textures are based on textures from [Mekanism](https://github.com/mekanism/Mekanism), which is licensed under MIT.

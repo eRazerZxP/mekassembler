@@ -8,4 +8,5 @@
 - Re:Avaritia: Extreme Crafting Table recipes are imported automatically, and Avaritia's crafting tables can be switched off.
 - JEI recipe page with a "+" button that fills the machine from your inventory.
 - Jade support.
+- Crafting recipes for all three tiers (upgrades keep contents and upgrades).
 - Tanks can be filled and emptied with buckets or Mekanism tanks by clicking them.

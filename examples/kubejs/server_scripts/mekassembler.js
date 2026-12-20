@@ -91,7 +91,8 @@ ServerEvents.recipes(event => {
     energy_per_tick: 20
   }).id('modpack:assembler/emerald_block')
 
-  // --- Example 4: crafting recipes for the machines themselves (the mod ships none) ---
+  // --- Example 4: replacing the machine recipe (the mod ships one for every tier) ---
+  // event.remove({ id: 'mekassembler:basic_assembler' })
   // event.shaped('mekassembler:basic_assembler', ['ACA', 'CMC', 'ACA'], {
   //   A: 'mekanism:alloy_infused', C: '#c:circuits/basic', M: 'mekanism:formulaic_assemblicator'
   // })
